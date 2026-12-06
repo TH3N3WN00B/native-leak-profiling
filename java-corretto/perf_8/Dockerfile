@@ -46,7 +46,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     curl -fsSL https://apt.corretto.aws/corretto.key -o /etc/apt/keyrings/corretto.asc && \
     echo "deb [signed-by=/etc/apt/keyrings/corretto.asc] https://apt.corretto.aws stable main" > /etc/apt/sources.list.d/corretto.list && \
     apt-get update && \
-    apt-get install -y --no-install-recommends java-1.8.0-amazon-corretto-jdk curl ca-certificates tar fontconfig libfreetype6 tzdata iproute2 numactl libstdc++6 && \
+    apt-get install -y --no-install-recommends java-1.8.0-amazon-corretto-jdk tar fontconfig libfreetype6 tzdata iproute2 numactl libstdc++6 && \
     useradd -d /home/container -m container && \
     ln -sfn /usr/lib/jvm/java-1.8.0-amazon-corretto /opt/java/openjdk
 

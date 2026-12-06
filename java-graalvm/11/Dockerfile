@@ -30,14 +30,16 @@ RUN microdnf install -y epel-release && \
 RUN --mount=type=bind,source=scripts/build/jemalloc.sh,target=/tmp/build.sh \
     bash /tmp/build.sh
 
-# Adapted from https://github.com/trenutoo/pterodactyl-images/blob/main/java-graalvm/11/Dockerfile
+# Adapted from https://github.com/pterodactyl/yolks/blob/master/java/11/Dockerfile
 FROM --platform=$TARGETOS/$TARGETARCH ghcr.io/graalvm/jdk:ol8-java11
 
-LABEL author="Softwarenoob" maintainer="admin@softwarenoob.com"
-LABEL org.opencontainers.image.source="https://github.com/Software-Noob/pterodactyl-images"
-LABEL org.opencontainers.image.licenses=MIT
+LABEL       author="Matthew Penner" maintainer="matthew@pterodactyl.io"
+
+LABEL       org.opencontainers.image.source="https://github.com/pterodactyl/yolks"
+LABEL       org.opencontainers.image.licenses=MIT
 
 RUN microdnf install -y epel-release && \
+    microdnf update -y && \
     microdnf install -y procps-ng curl graphviz binutils ca-certificates tar fontconfig tzdata iproute freetype libstdc++ numactl glibc-langpack-en && \
     microdnf clean all && \
     adduser --home-dir /home/container container && \

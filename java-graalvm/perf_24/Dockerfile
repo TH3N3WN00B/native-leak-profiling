@@ -38,6 +38,7 @@ LABEL org.opencontainers.image.source="https://github.com/Software-Noob/pterodac
 LABEL org.opencontainers.image.licenses=MIT
 
 RUN microdnf install -y epel-release && \
+    microdnf update -y && \
     microdnf install -y curl ca-certificates tar fontconfig tzdata iproute freetype libstdc++ numactl glibc-langpack-en && \
     microdnf clean all && \
     adduser --home-dir /home/container container
